@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dealerships</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: #00c9cc;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .account {
+            margin-left: auto;
+            font-size: 18px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 95%;
+            margin: 25px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #00c9cc;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .button {
+            background: #00c9cc;
+            color: black;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .filter {
+            margin: 20px 2.5%;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Dealerships</h1>
+    <a href="/">Home</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+
+    <div class="account">
+        {% if user.is_authenticated %}
+            <strong>Welcome, {{ user.username }}</strong>
+            &nbsp;&nbsp;
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            &nbsp;&nbsp;
+            <a href="/register">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+<h2>Car Dealerships</h2>
+
+<div class="filter">
+    <label>Filter by State:</label>
+    <select id="stateFilter" onchange="filterDealers()">
+        <option value="">All States</option>
+    </select>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Dealer Name</th>
+            <th>City</th>
+            <th>Address</th>
+            <th>Zip</th>
+            <th>State</th>
+
+            {% if user.is_authenticated %}
+                <th>Review Dealer</th>
+            {% endif %}
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for dealer in dealers %}
+        <tr class="dealer-row" data-state="{{ dealer.state }}">
+            <td>{{ dealer.id }}</td>
+
+            <td>
+                <a href="/dealer/{{ dealer.id }}">
+                    {{ dealer.full_name }}
+                </a>
+            </td>
+
+            <td>{{ dealer.city }}</td>
+            <td>{{ dealer.address }}</td>
+            <td>{{ dealer.zip }}</td>
+            <td>{{ dealer.state }}</td>
+
+            {% if user.is_authenticated %}
+                <td>
+                    <a class="button" href="/dealer/{{ dealer.id }}">
+                        Review Dealer
+                    </a>
+                </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No dealerships found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+    const rows = document.querySelectorAll('.dealer-row');
+    const select = document.getElementById('stateFilter');
+
+    const states = [...new Set(
+        Array.from(rows).map(row => row.dataset.state)
+    )].sort();
+
+    states.forEach(state => {
+        const option = document.createElement('option');
+        option.value = state;
+        option.textContent = state;
+        select.appendChild(option);
+    });
+
+    function filterDealers() {
+        const selected = select.value;
+
+        rows.forEach(row => {
+            row.style.display =
+                !selected || row.dataset.state === selected
+                ? '' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>

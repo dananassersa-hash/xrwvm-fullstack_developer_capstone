@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Post Review</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: #00c9cc;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+        }
+
+        .account {
+            margin-left: auto;
+        }
+
+        form {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        textarea, select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #00c9cc;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Dealerships</h1>
+    <a href="/">Home</a>
+    <a href="/dealers">Dealers</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+
+    <div class="account">
+        <strong>Welcome, {{ user.username }}</strong>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h2>Post Review</h2>
+
+    <p>Dealer ID: {{ dealer_id }}</p>
+
+    <label>Your Review</label>
+
+    <textarea name="review" rows="5" required></textarea>
+
+    <label>Did you purchase a car?</label>
+
+    <select name="purchase">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select>
+
+    <label>Purchase Date</label>
+
+    <input type="date" name="purchase_date">
+
+    <label>Car Make and Model</label>
+
+    <select name="car" required>
+        {% for car in cars %}
+            <option value="{{ car.id }}">
+                {{ car.car_make.name }}
+                {{ car.name }}
+                {{ car.year }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Submit Review</button>
+
+</form>
+
+</body>
+</html>

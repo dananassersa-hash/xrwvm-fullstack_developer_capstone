@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dealer Details</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: #00c9cc;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .account {
+            margin-left: auto;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .details, .review {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .review {
+            border-left: 5px solid #00c9cc;
+        }
+
+        h2 {
+            color: #222;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #00c9cc;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Dealerships</h1>
+    <a href="/">Home</a>
+    <a href="/dealers">Dealers</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+
+    <div class="account">
+        {% if user.is_authenticated %}
+            <strong>Welcome, {{ user.username }}</strong>
+            &nbsp;
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="details">
+        <h2>{{ dealer.full_name }}</h2>
+        <p><strong>Dealer ID:</strong> {{ dealer.id }}</p>
+        <p><strong>City:</strong> {{ dealer.city }}</p>
+        <p><strong>State:</strong> {{ dealer.state }}</p>
+        <p><strong>Address:</strong> {{ dealer.address }}</p>
+        <p><strong>Zip Code:</strong> {{ dealer.zip }}</p>
+    </div>
+
+    <h2>Customer Reviews</h2>
+
+    {% for review in reviews %}
+
+    <div class="review">
+        <h3>{{ review.name }}</h3>
+
+        <p>{{ review.review }}</p>
+
+        <p>
+            <strong>Car:</strong>
+            {{ review.car_make }}
+            {{ review.car_model }}
+            {{ review.car_year }}
+        </p>
+
+        <p>
+            <strong>Purchase Date:</strong>
+            {{ review.purchase_date }}
+        </p>
+    </div>
+
+    {% empty %}
+        <p>No reviews available.</p>
+    {% endfor %}
+
+    <a class="button" href="/dealers">
+        Back to Dealerships
+    </a>
+
+</div>
+
+</body>
+</html>
